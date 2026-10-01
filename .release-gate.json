@@ -62,6 +62,27 @@
         "py_compile",
         "skills/commerce-proof/scripts/commerce_proof.py"
       ]
+    },
+    {
+      "name": "evidence-lab-unit-tests",
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "skills/evidence-lab/tests",
+        "-v"
+      ]
+    },
+    {
+      "name": "evidence-lab-compile",
+      "command": [
+        "{python}",
+        "-m",
+        "py_compile",
+        "skills/evidence-lab/scripts/evidence_matrix.py"
+      ]
     }
   ]
 }

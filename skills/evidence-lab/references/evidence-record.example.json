@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "topic": "replace-with-specific-research-question",
+  "research_cutoff_utc": "2026-10-01T00:00:00Z",
+  "population": "define the target population",
+  "claims": [
+    {
+      "claim": "state one falsifiable claim",
+      "conclusion": "INSUFFICIENT_EVIDENCE",
+      "human_outcome": false,
+      "effect_summary": "not established",
+      "risks": [
+        "record known risks or state that safety evidence is insufficient"
+      ],
+      "interactions": [
+        "record relevant interactions or state none identified in reviewed sources"
+      ],
+      "sources": [
+        {
+          "type": "systematic_review",
+          "title": "replace with verified title",
+          "url": "https://example.org/replace-with-direct-source",
+          "publication_year": 2026,
+          "population": "study population",
+          "sample_size": null,
+          "endpoint": "primary endpoint",
+          "result": "faithful short summary",
+          "limitations": [
+            "material limitation"
+          ]
+        }
+      ]
+    }
+  ]
+}
