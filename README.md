@@ -30,8 +30,9 @@ Installation paths differ between agent harnesses. Compatibility is claimed only
 | [commerce-proof](skills/commerce-proof) | Validates non-secret evidence for Polar or RevenueCat purchase and entitlement paths, including refund, revocation, expiry, idempotency, restore, and provider-state refresh. | Windows tested |
 | [evidence-lab](skills/evidence-lab) | Builds current health, longevity, supplement, and biotechnology evidence maps without confusing mechanisms, animal work, biomarkers, or influencer claims with demonstrated human benefit. | Windows tested |
 | [trading-audit](skills/trading-audit) | Audits a redacted local Forex/trading journal for costs, expectancy, R-multiples, risk concentration, drawdown, streaks, and segment behavior without producing signals. | Windows tested |
+| [appstore-launch](skills/appstore-launch) | Validates signing/archive, physical-device behavior, privacy, permissions, metadata, public URLs, account lifecycle, and purchase evidence before a human App Store submission decision. | Windows tested |
 
-Planned next: `appstore-launch`, then `idea-kill-test` and `shipbroker-desk`.
+Planned next: `idea-kill-test`, then `shipbroker-desk`.
 
 ## Release Gate quick start
 

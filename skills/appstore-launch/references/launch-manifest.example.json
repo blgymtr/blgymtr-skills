@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "app_commit": "replace-with-release-commit-sha",
+  "version": "1.0.0",
+  "build": "1",
+  "capabilities": {
+    "accounts": true,
+    "in_app_purchases": true,
+    "camera": true,
+    "microphone": false,
+    "location": false,
+    "notifications": false,
+    "user_generated_content": false
+  },
+  "checks": [
+    {
+      "id": "release_archive_signed",
+      "status": "NOT_RUN",
+      "tested_at_utc": null,
+      "evidence_ref": null,
+      "device": null,
+      "os_version": null
+    }
+  ]
+}
