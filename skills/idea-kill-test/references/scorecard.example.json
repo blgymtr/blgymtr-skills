@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "idea": "replace with one narrow offer",
+  "customer": "replace with one reachable customer segment",
+  "job": "replace with one painful job",
+  "scores": {
+    "pain_urgency": 0,
+    "willingness_to_pay": 0,
+    "distribution_access": 0,
+    "differentiation": 0,
+    "retention_potential": 0,
+    "founder_advantage": 0,
+    "build_feasibility": 0,
+    "platform_legal_safety": 0
+  },
+  "evidence": [
+    {
+      "dimension": "pain_urgency",
+      "url": "https://example.org/replace-with-direct-source",
+      "observed_at_utc": "2026-10-01T00:00:00Z",
+      "observation": "state only what the source directly supports"
+    }
+  ],
+  "kill_conditions": [],
+  "next_experiment": {
+    "hypothesis": "specific falsifiable hypothesis",
+    "success_threshold": "numeric or observable threshold",
+    "maximum_cost": "precommitted cap",
+    "stopping_rule": "when to stop"
+  }
+}
