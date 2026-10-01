@@ -29,8 +29,9 @@ Installation paths differ between agent harnesses. Compatibility is claimed only
 | [supabase-guardian](skills/supabase-guardian) | Audits environment hygiene, migration ordering, RLS signals, local/hosted confusion, and can run one fixed read-only Management API health check without exposing credentials. | Windows tested |
 | [commerce-proof](skills/commerce-proof) | Validates non-secret evidence for Polar or RevenueCat purchase and entitlement paths, including refund, revocation, expiry, idempotency, restore, and provider-state refresh. | Windows tested |
 | [evidence-lab](skills/evidence-lab) | Builds current health, longevity, supplement, and biotechnology evidence maps without confusing mechanisms, animal work, biomarkers, or influencer claims with demonstrated human benefit. | Windows tested |
+| [trading-audit](skills/trading-audit) | Audits a redacted local Forex/trading journal for costs, expectancy, R-multiples, risk concentration, drawdown, streaks, and segment behavior without producing signals. | Windows tested |
 
-Planned next: `trading-audit`, then `appstore-launch`.
+Planned next: `appstore-launch`, then `idea-kill-test` and `shipbroker-desk`.
 
 ## Release Gate quick start
 
