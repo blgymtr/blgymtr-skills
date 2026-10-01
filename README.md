@@ -32,8 +32,9 @@ Installation paths differ between agent harnesses. Compatibility is claimed only
 | [trading-audit](skills/trading-audit) | Audits a redacted local Forex/trading journal for costs, expectancy, R-multiples, risk concentration, drawdown, streaks, and segment behavior without producing signals. | Windows tested |
 | [appstore-launch](skills/appstore-launch) | Validates signing/archive, physical-device behavior, privacy, permissions, metadata, public URLs, account lifecycle, and purchase evidence before a human App Store submission decision. | Windows tested |
 | [idea-kill-test](skills/idea-kill-test) | Stress-tests App Store, Etsy, SaaS, and digital-product ideas against sourced customer pain, payment, distribution, competition, feasibility, retention, and explicit kill conditions. | Windows tested |
+| [shipbroker-desk](skills/shipbroker-desk) | Supports voyage/TCE estimation, source-dated fixture comparison, assumption tracking, unit checks, negotiation preparation, and non-binding broker correspondence. | Windows tested |
 
-Planned next: `shipbroker-desk`.
+Future additions will be driven by repeated real workflows and demonstrated failure modes rather than catalogue size.
 
 ## Release Gate quick start
 

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "cargo_tonnes": 50000,
+  "freight_per_tonne": 20,
+  "commission_percent": 3.75,
+  "sea_days": 20,
+  "port_days": 5,
+  "bunker_consumption_mt_per_sea_day": 25,
+  "bunker_consumption_mt_per_port_day": 3,
+  "bunker_price_per_mt": 650,
+  "port_costs": 120000,
+  "canal_costs": 0,
+  "other_voyage_costs": 25000,
+  "assumptions": [
+    "Distances, congestion and bunker prices must be source-dated before commercial use."
+  ]
+}
