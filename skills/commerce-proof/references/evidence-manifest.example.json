@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "provider": "polar",
+  "environment": "sandbox",
+  "offers": [
+    "subscription",
+    "lifetime"
+  ],
+  "app_commit": "replace-with-reviewed-commit-sha",
+  "scenarios": [
+    {
+      "id": "identity_bound",
+      "status": "NOT_RUN",
+      "tested_at_utc": null,
+      "evidence_ref": null,
+      "note": "Use a non-secret reference; never paste raw payloads or credentials."
+    }
+  ]
+}

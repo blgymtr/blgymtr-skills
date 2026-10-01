@@ -41,6 +41,27 @@
         "py_compile",
         "skills/supabase-guardian/scripts/supabase_guardian.py"
       ]
+    },
+    {
+      "name": "commerce-proof-unit-tests",
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "skills/commerce-proof/tests",
+        "-v"
+      ]
+    },
+    {
+      "name": "commerce-proof-compile",
+      "command": [
+        "{python}",
+        "-m",
+        "py_compile",
+        "skills/commerce-proof/scripts/commerce_proof.py"
+      ]
     }
   ]
 }

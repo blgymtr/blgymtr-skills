@@ -27,8 +27,9 @@ Installation paths differ between agent harnesses. Compatibility is claimed only
 | --- | --- | --- |
 | [release-gate](skills/release-gate) | Separates local evidence from live proof, scans for credentials, checks Git state, discovers deterministic verification commands, and refuses to call an unverified project release-ready. | Windows tested |
 | [supabase-guardian](skills/supabase-guardian) | Audits environment hygiene, migration ordering, RLS signals, local/hosted confusion, and can run one fixed read-only Management API health check without exposing credentials. | Windows tested |
+| [commerce-proof](skills/commerce-proof) | Validates non-secret evidence for Polar or RevenueCat purchase and entitlement paths, including refund, revocation, expiry, idempotency, restore, and provider-state refresh. | Windows tested |
 
-Planned next: `commerce-proof`.
+Planned next: `evidence-lab`, then `trading-audit` and `appstore-launch`.
 
 ## Release Gate quick start
 
