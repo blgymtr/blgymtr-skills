@@ -26,8 +26,9 @@ Installation paths differ between agent harnesses. Compatibility is claimed only
 | Skill | What it does | Status |
 | --- | --- | --- |
 | [release-gate](skills/release-gate) | Separates local evidence from live proof, scans for credentials, checks Git state, discovers deterministic verification commands, and refuses to call an unverified project release-ready. | Windows tested |
+| [supabase-guardian](skills/supabase-guardian) | Audits environment hygiene, migration ordering, RLS signals, local/hosted confusion, and can run one fixed read-only Management API health check without exposing credentials. | Windows tested |
 
-Planned next: `supabase-guardian`, then `commerce-proof`.
+Planned next: `commerce-proof`.
 
 ## Release Gate quick start
 
