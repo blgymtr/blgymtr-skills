@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="companion-orders system architecture and dual-backend data flow">
+  <title>companion-orders System Architecture &amp; Dual-Backend Data Flow</title>
+  <rect width="1200" height="640" fill="#0f172a"/>
+
+  <text x="36" y="42" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" fill="#f8fafc" font-weight="700">System Architecture &amp; Dual-Backend Pipeline</text>
+  <text x="36" y="66" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#94a3b8">Zero vault pollution: Markdown stays human truth; derived SQLite+FTS5 state lives strictly outside --vault.</text>
+
+  <!-- COLUMN 1: VAULT SOURCE OF TRUTH -->
+  <rect x="36" y="92" width="250" height="420" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="54" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f8fafc" font-weight="700">1. Markdown / Obsidian Vault</text>
+  <text x="54" y="142" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#2dd4bf">--vault &lt;path&gt; (Read Truth)</text>
+
+  <rect x="52" y="160" width="218" height="58" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="66" y="183" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e2e8f0" font-weight="600">Notes &amp; Frontmatter</text>
+  <text x="66" y="203" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">YAML &amp; JSON · [[wikilinks]] · #tags</text>
+
+  <rect x="52" y="232" width="218" height="58" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="66" y="255" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e2e8f0" font-weight="600">Inline &amp; File Tasks</text>
+  <text x="66" y="275" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">- [ ] #P0 [blocked-by::] [due::]</text>
+
+  <rect x="52" y="304" width="218" height="58" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="66" y="327" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e2e8f0" font-weight="600">ADR &amp; Companion Files</text>
+  <text x="66" y="347" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">decisions/*.md · Core · Last-Session</text>
+
+  <rect x="52" y="376" width="218" height="116" rx="7" fill="#2a1215" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="66" y="400" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#fca5a5" font-weight="700">Privacy &amp; Secret Gate</text>
+  <text x="66" y="422" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#e2e8f0">• visibility: private excluded</text>
+  <text x="66" y="442" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#e2e8f0">• health/finance/secrets skipped</text>
+  <text x="66" y="462" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#e2e8f0">• Tokens redacted (ghp_, sk-, AKIA)</text>
+  <text x="66" y="480" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#fca5a5">Never enters FTS5 or Hook output</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <path d="M286 270 L330 270" stroke="#2dd4bf" stroke-width="2.2" fill="none"/>
+  <polygon points="330,270 321,265 321,275" fill="#2dd4bf"/>
+
+  <!-- COLUMN 2: EXTERNAL SQLITE + FTS5 STATE -->
+  <rect x="334" y="92" width="268" height="420" rx="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="352" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#2dd4bf" font-weight="700">2. External State Index</text>
+  <text x="352" y="142" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">%LOCALAPPDATA%/companion-orders/&lt;hash&gt;</text>
+
+  <rect x="350" y="160" width="236" height="72" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="364" y="183" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e2e8f0" font-weight="600">Incremental Rename Sync</text>
+  <text x="364" y="203" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#2dd4bf">(mtime_ns, size) O(1) fast-path</text>
+  <text x="364" y="220" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">body_sha256 preserves UID on move</text>
+
+  <rect x="350" y="246" width="236" height="72" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="364" y="269" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e2e8f0" font-weight="600">Bilingual FTS5 + MinHash</text>
+  <text x="364" y="289" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#94a3b8">TR/EN stemmer (İ/ı/ş/ğ/ü/ö/ç)</text>
+  <text x="364" y="307" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#38bdf8">64-perm MinHash 4-shingle sigs</text>
+
+  <rect x="350" y="332" width="236" height="160" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="364" y="355" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#e2e8f0" font-weight="600">SQLite WAL Tables</text>
+  <text x="364" y="378" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">• notes, notes_fts, links</text>
+  <text x="364" y="398" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">• graph_metrics (PR, HITS, clusters)</text>
+  <text x="364" y="418" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">• tasks, task_dependencies</text>
+  <text x="364" y="438" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">• project_events, sessions</text>
+  <text x="364" y="458" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">• decision_revisions (append-only)</text>
+  <text x="364" y="478" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">• distill_candidates (quarantine)</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <path d="M602 270 L646 270" stroke="#2dd4bf" stroke-width="2.2" fill="none"/>
+  <polygon points="646,270 637,265 637,275" fill="#2dd4bf"/>
+
+  <!-- COLUMN 3: ANALYTICAL & EXECUTIVE ENGINES -->
+  <rect x="650" y="92" width="272" height="420" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="668" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#38bdf8" font-weight="700">3. Five Analytical Engines</text>
+  <text x="668" y="142" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">Deterministic · Zero LLM Calls</text>
+
+  <rect x="666" y="158" width="240" height="60" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="680" y="180" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#2dd4bf" font-weight="700">DAG Orders &amp; Binary Knife</text>
+  <text x="680" y="200" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">Priority Inheritance, Tarjan SCC, WIP</text>
+
+  <rect x="666" y="228" width="240" height="60" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="680" y="250" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#38bdf8" font-weight="700">Project Momentum &amp; Creep</text>
+  <text x="680" y="270" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">FLOWING vs BIKESHEDDING &amp; Entropy</text>
+
+  <rect x="666" y="298" width="240" height="60" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="680" y="320" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#f59e0b" font-weight="700">Bi-Temporal ADR Ledger</text>
+  <text x="680" y="340" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">Falsification &amp; Contradiction Radar</text>
+
+  <rect x="666" y="368" width="240" height="60" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="680" y="390" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#a78bfa" font-weight="700">Graph Centrality &amp; Blind Spots</text>
+  <text x="680" y="410" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">PageRank, HITS, Clusters, MOC, Canvas</text>
+
+  <rect x="666" y="438" width="240" height="60" rx="7" fill="#0f172a" stroke="#334155"/>
+  <text x="680" y="460" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#10b981" font-weight="700">Ebbinghaus Resurface &amp; Triage</text>
+  <text x="680" y="480" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">BM25 + 2-hop PPR × Forgetting Curve</text>
+
+  <!-- Arrow Col 3 -> Col 4 -->
+  <path d="M922 270 L962 270" stroke="#38bdf8" stroke-width="2.2" fill="none"/>
+  <polygon points="962,270 953,265 953,275" fill="#38bdf8"/>
+
+  <!-- COLUMN 4: OUTPUTS & HOOKS -->
+  <rect x="966" y="92" width="198" height="420" rx="10" fill="#0b3b3a" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="982" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" fill="#f8fafc" font-weight="700">4. Surfaces &amp; Hooks</text>
+  <text x="982" y="142" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#2dd4bf">TTY · --json · Hooks</text>
+
+  <text x="982" y="176" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#f8fafc" font-weight="700">brief / orders</text>
+  <text x="982" y="195" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">Ranked daily action plan</text>
+
+  <text x="982" y="226" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#f8fafc" font-weight="700">decision / lint</text>
+  <text x="982" y="245" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">ADR alerts &amp; graph audit</text>
+
+  <text x="982" y="276" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#f8fafc" font-weight="700">triage / moc / canvas</text>
+  <text x="982" y="295" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">Inbox router &amp; .canvas</text>
+
+  <text x="982" y="326" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#f8fafc" font-weight="700">distill / stats</text>
+  <text x="982" y="345" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#cbd5e1">Deduped rules &amp; Say-Do</text>
+
+  <rect x="980" y="368" width="170" height="126" rx="7" fill="#0f172a" stroke="#2dd4bf"/>
+  <text x="992" y="390" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#2dd4bf" font-weight="700">Bounded Agent Hooks</text>
+  <text x="992" y="410" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#e2e8f0">• Claude Code</text>
+  <text x="992" y="428" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#e2e8f0">• Codex CLI</text>
+  <text x="992" y="446" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#e2e8f0">• Antigravity</text>
+  <text x="992" y="468" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#94a3b8">5-Tier Token Knapsack</text>
+  <text x="992" y="484" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#94a3b8">Fail-open (exit 0)</text>
+
+  <!-- BOTTOM BAR: DUAL-BACKEND MUTATION ADAPTER -->
+  <rect x="36" y="534" width="1128" height="82" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="58" y="564" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#f8fafc" font-weight="700">Dual-Backend Safe Mutation Layer (VaultAdapter)</text>
+  <text x="58" y="592" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#2dd4bf">Standalone Mode:</text>
+  <text x="192" y="592" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#cbd5e1">OS writer.lock + expected_sha256 + atomic tempfile os.replace</text>
+  <line x1="600" y1="548" x2="600" y2="604" stroke="#334155" stroke-width="1.5"/>
+  <text x="622" y="592" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#f59e0b">Beyin V3 Bridge (Auto):</text>
+  <text x="792" y="592" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#cbd5e1">Delegates note-create / note-edit / sync to beyin.py</text>
+</svg>

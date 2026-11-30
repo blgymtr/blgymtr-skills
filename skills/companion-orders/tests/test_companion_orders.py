@@ -462,6 +462,66 @@ class CompanionOrdersTestSuite(unittest.TestCase):
         self.assertTrue(any(c[:1] == ["note-create"] for c in calls))
         self.assertTrue(any(c[:1] == ["sync"] for c in calls))
 
+    def test_triage_moc_canvas_and_stats_engines(self) -> None:
+        self._write_vault_file(
+            "projects/search-core.md",
+            "---\nproject: search-core\narea: platform\n---\n# Search Core\n"
+            "Deterministic lexical BM25 indexing and write-ahead log compaction.\n"
+            "- [ ] Implement token stemmer [id:: tsk-stem] #P0 [est:: 45m]\n"
+            "- [ ] Benchmark query latency [id:: tsk-bench] #P1 [blocked-by:: tsk-stem]\n",
+        )
+        self._write_vault_file(
+            "100-Inbox/quick-bm25-idea.md",
+            "# Quick BM25 Compaction Note\nIdeas on deterministic lexical BM25 indexing and write-ahead log compaction.\n",
+        )
+
+        # 1. Triage routes inbox item to 'search-core'
+        t_code, t_res = self._run_json("triage")
+        self.assertEqual(t_code, 0)
+        self.assertEqual(t_res["data"]["counts"]["inbox_items"], 1)
+        routed = t_res["data"]["inbox_routing"][0]
+        self.assertEqual(routed["suggested_project"], "search-core")
+
+        # 2. MOC writes fenced block and preserves human prose on subsequent updates
+        moc_path = self.vault / "moc" / "search-core-moc.md"
+        moc_path.parent.mkdir(parents=True, exist_ok=True)
+        moc_path.write_text("# Search Core Atlas\n\nHuman introduction paragraph that must survive.\n", encoding="utf-8")
+        m_code, m_res = self._run_json("moc", "--scope", "search-core", "--write")
+        self.assertEqual(m_code, 0)
+        self.assertEqual(m_res["data"]["written_rel_path"], "moc/search-core-moc.md")
+        moc_content = moc_path.read_text(encoding="utf-8")
+        self.assertIn("Human introduction paragraph that must survive.", moc_content)
+        self.assertIn("<!-- companion-orders:moc:start -->", moc_content)
+
+        # 3. Obsidian JSON Canvas 1.0 export includes project & DAG blocker edge
+        c_code, c_res = self._run_json("canvas", "--write-canvas", "dashboards/command.canvas")
+        self.assertEqual(c_code, 0)
+        self.assertTrue((self.vault / "dashboards" / "command.canvas").is_file())
+        self.assertGreaterEqual(c_res["data"]["node_count"], 2)
+        edge_labels = [e.get("label") for e in c_res["data"]["canvas"]["edges"]]
+        self.assertIn("blocks", edge_labels)
+
+        # 4. Session Say-Do commitment tracking & Telemetry Stats
+        _, s_start = self._run_json("session", "start", "--focus", "search-core")
+        sid = s_start["data"]["session_id"]
+        self.assertIn("tsk-stem", s_start["data"]["committed_order_ids"])
+        self._run_json("task", "update", "tsk-stem", "--state", "done")
+        self._run_json(
+            "session",
+            "end",
+            "--session-id",
+            sid,
+            "--summary",
+            "Completed token stemmer",
+            "--next-step",
+            "Run latency benchmark",
+        )
+
+        st_code, st_res = self._run_json("stats", "--days", "14")
+        self.assertEqual(st_code, 0)
+        self.assertEqual(st_res["data"]["sessions"]["say_do_ratio"], 1.0)
+        self.assertGreaterEqual(st_res["data"]["tasks"]["completed_in_window"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

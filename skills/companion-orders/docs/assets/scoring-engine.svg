@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-label="DAG Priority Inheritance, Project Diagnostics, and Ebbinghaus Resurfacing">
+  <title>Mathematical Engines: DAG Priority Inheritance, Project Diagnostics, and Ebbinghaus Resurfacing</title>
+  <rect width="1200" height="480" fill="#0f172a"/>
+
+  <text x="36" y="42" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" fill="#f8fafc" font-weight="700">How the Mathematical Engines Prevent Stagnation</text>
+  <text x="36" y="66" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#94a3b8">Why naive to-do lists fail—and how companion-orders computes real leverage.</text>
+
+  <!-- PANEL 1: DAG PRIORITY INHERITANCE -->
+  <rect x="36" y="92" width="364" height="356" rx="10" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="56" y="124" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#2dd4bf" font-weight="700">1. DAG Priority Inheritance</text>
+  <text x="56" y="146" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#94a3b8">Low-priority blockers inherit downstream urgency.</text>
+
+  <!-- Blocker task box -->
+  <rect x="58" y="170" width="320" height="76" rx="8" fill="#0b3b3a" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="74" y="194" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#2dd4bf" font-weight="700">tsk-infra · Raw #P2 (12.0) → Eff: 36.8 (#1)</text>
+  <text x="74" y="216" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#f8fafc" font-weight="600">Provision test database fixture</text>
+  <text x="74" y="235" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#94a3b8">Flag: PRIORITY_INHERITED (+8.0 sole-unblock)</text>
+
+  <!-- Arrow down -->
+  <line x1="218" y1="246" x2="218" y2="286" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="218,286 213,277 223,277" fill="#f59e0b"/>
+  <text x="230" y="271" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#f59e0b">blocks (γ = 0.92)</text>
+
+  <!-- Blocked P0 task box -->
+  <rect x="58" y="290" width="320" height="72" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="74" y="314" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#f87171" font-weight="700">tsk-ship · Raw #P0 (40.0) → Gated (Blocked)</text>
+  <text x="74" y="335" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#94a3b8">Ship v2 release migration</text>
+  <text x="74" y="352" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#64748b">Hidden from brief until tsk-infra = done</text>
+
+  <text x="58" y="396" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#cbd5e1">• Tarjan SCC catches circular deadlocks</text>
+  <text x="58" y="418" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#cbd5e1">• 3x due/priority deferral → KILL_OR_COMMIT</text>
+
+  <!-- PANEL 2: MOMENTUM VS BIKESHEDDING -->
+  <rect x="418" y="92" width="364" height="356" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="438" y="124" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#38bdf8" font-weight="700">2. Momentum vs. Bikeshedding</text>
+  <text x="438" y="146" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#94a3b8">Prose edits do not reset output staleness.</text>
+
+  <!-- 2x2 Quadrant Matrix -->
+  <rect x="442" y="168" width="152" height="86" rx="7" fill="#0b3b3a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="454" y="192" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#10b981" font-weight="700">FLOWING</text>
+  <text x="454" y="212" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#e2e8f0">High task closures</text>
+  <text x="454" y="230" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#94a3b8">Low Weibull staleness</text>
+
+  <rect x="606" y="168" width="154" height="86" rx="7" fill="#2a1215" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="618" y="192" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#f87171" font-weight="700">BIKESHEDDING</text>
+  <text x="618" y="212" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#e2e8f0">≥4 note edits in 14d</text>
+  <text x="618" y="230" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#fca5a5">0 tasks closed!</text>
+
+  <rect x="442" y="266" width="152" height="86" rx="7" fill="#2b2110" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="454" y="290" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#fbbf24" font-weight="700">SCOPE_CREEP</text>
+  <text x="454" y="310" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#e2e8f0">Added / Closed &gt; 2.0</text>
+  <text x="454" y="328" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#94a3b8">Backlog ballooning</text>
+
+  <rect x="606" y="266" width="154" height="86" rx="7" fill="#2a1215" stroke="#f87171" stroke-width="1.5"/>
+  <text x="618" y="290" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#fca5a5" font-weight="700">NEGLECTED</text>
+  <text x="618" y="310" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#e2e8f0">Open P0/P1 tasks</text>
+  <text x="618" y="328" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#94a3b8">Staleness ≥ 0.70</text>
+
+  <text x="442" y="390" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#cbd5e1">• WIP Penalty (-18/rank) stops project hopping</text>
+  <text x="442" y="414" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#cbd5e1">• Shannon Entropy flags CONTEXT_THRASHING</text>
+
+  <!-- PANEL 3: SPACED RESURFACING & BLIND SPOTS -->
+  <rect x="800" y="92" width="364" height="356" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="820" y="124" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" fill="#a78bfa" font-weight="700">3. Resurfacing &amp; Blind Spots</text>
+  <text x="820" y="146" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#94a3b8">Right forgotten note at the right moment.</text>
+
+  <!-- Ebbinghaus Curve Visual -->
+  <rect x="822" y="168" width="320" height="132" rx="8" fill="#0f172a" stroke="#334155"/>
+  <line x1="846" y1="274" x2="1120" y2="274" stroke="#475569" stroke-width="1.2"/>
+  <line x1="846" y1="184" x2="846" y2="274" stroke="#475569" stroke-width="1.2"/>
+  <!-- Decay curve -->
+  <path d="M846 190 Q910 255 1110 268" stroke="#38bdf8" stroke-width="2.2" fill="none"/>
+  <!-- Sweet spot highlight -->
+  <circle cx="995" cy="256" r="7" fill="#f59e0b"/>
+  <text x="930" y="236" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#f59e0b" font-weight="700">Resurface Trigger</text>
+  <text x="854" y="290" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="10" fill="#94a3b8">Time since touch (Δt) × (BM25 + 2-hop PPR)</text>
+
+  <text x="822" y="332" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#e2e8f0" font-weight="600">Blind Spot Radar (S_blind):</text>
+  <text x="822" y="354" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#cbd5e1">Finds missing [[wikilinks]] or &lt;120-word stubs</text>
+  <text x="822" y="374" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#cbd5e1">cited across multiple graph clusters—showing</text>
+  <text x="822" y="394" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#cbd5e1">which unwritten concept unlocks the most value.</text>
+  <text x="822" y="420" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#a78bfa">7-day anti-spam cooldown per resurfaced note</text>
+</svg>

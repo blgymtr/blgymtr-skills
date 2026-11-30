@@ -191,7 +191,8 @@
         "skills/companion-orders/scripts/co_store.py",
         "skills/companion-orders/scripts/co_orders.py",
         "skills/companion-orders/scripts/co_knowledge.py",
-        "skills/companion-orders/scripts/co_lifecycle.py"
+        "skills/companion-orders/scripts/co_lifecycle.py",
+        "skills/companion-orders/scripts/co_views.py"
       ]
     }
   ]

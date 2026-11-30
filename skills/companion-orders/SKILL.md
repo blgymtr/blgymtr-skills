@@ -36,7 +36,11 @@ Turn a passive Markdown or Obsidian vault into a deterministic, domain-agnostic 
    ```powershell
    python scripts/companion_orders.py --vault <vault-path> --json decision check
    python scripts/companion_orders.py --vault <vault-path> --json lint --strict
+   python scripts/companion_orders.py --vault <vault-path> --json triage
+   python scripts/companion_orders.py --vault <vault-path> --json moc --scope all --write
+   python scripts/companion_orders.py --vault <vault-path> --json canvas --write-canvas dashboards/command.canvas
    python scripts/companion_orders.py --vault <vault-path> --json resurface --query "<active-topic>"
+   python scripts/companion_orders.py --vault <vault-path> --json stats --days 14
    python scripts/companion_orders.py --vault <vault-path> --json session end --summary "<work-done>" --next-step "<next-action>"
    ```
 

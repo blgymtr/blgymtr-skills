@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-label="Terminal output preview of companion_orders.py brief">
+  <title>companion_orders.py brief — Live Executive Briefing Preview</title>
+  <rect width="1200" height="500" fill="#0f172a"/>
+  <rect x="24" y="20" width="1152" height="460" rx="12" fill="#090d16" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Window Titlebar -->
+  <rect x="24" y="20" width="1152" height="38" rx="12" fill="#1e293b"/>
+  <rect x="24" y="44" width="1152" height="14" fill="#1e293b"/>
+  <circle cx="48" cy="39" r="6" fill="#ef4444"/>
+  <circle cx="68" cy="39" r="6" fill="#f59e0b"/>
+  <circle cx="88" cy="39" r="6" fill="#10b981"/>
+  <text x="600" y="44" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="13" fill="#94a3b8" text-anchor="middle">python scripts/companion_orders.py --vault ./workspace-vault brief</text>
+
+  <!-- Terminal Body -->
+  <g font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="13.5">
+    <text x="48" y="88" fill="#2dd4bf" font-weight="700">=== COMPANION-ORDERS [BRIEF] ===</text>
+    <text x="48" y="112" fill="#94a3b8">Vault: ./workspace-vault | Sync: 7ms (scanned=184, indexed=0, renamed=0)</text>
+    <text x="48" y="136" fill="#e2e8f0">Focus Health : <tspan fill="#10b981" font-weight="700">FOCUSED</tspan> | Active Projects: 3/3 | Entropy: 0.41</text>
+    <text x="48" y="160" fill="#e2e8f0">Projects     : <tspan fill="#2dd4bf">storage-engine:FLOWING(M=0.78)</tspan>, <tspan fill="#fbbf24">api-v2:STEADY(M=0.34)</tspan>, <tspan fill="#f87171">docs-site:BIKESHEDDING(M=0.19)</tspan></text>
+
+    <text x="48" y="198" fill="#38bdf8" font-weight="700">[TOP EXECUTIVE ORDERS]</text>
+    <text x="48" y="222" fill="#f8fafc">  1. [<tspan fill="#fbbf24">P2-&gt;eff:36.8</tspan> | Score:74.2] [<tspan fill="#2dd4bf">PRIORITY_INHERITED</tspan>] Build deterministic migration fixture</text>
+    <text x="48" y="242" fill="#64748b">     Source: projects/storage-engine.md:L18 (tsk-18b2)  &lt;-- unblocks P0 tsk-91a4</text>
+
+    <text x="48" y="268" fill="#f8fafc">  2. [<tspan fill="#f87171">P0-&gt;eff:40.0</tspan> | Score:68.9] [<tspan fill="#f87171">OVERDUE</tspan>] Remove exclusive table lock during compaction</text>
+    <text x="48" y="288" fill="#64748b">     Source: projects/storage-engine.md:L11 (tsk-44c0)</text>
+
+    <text x="48" y="314" fill="#f8fafc">  3. [<tspan fill="#38bdf8">P1-&gt;eff:25.0</tspan> | Score:51.4] [<tspan fill="#f59e0b">KILL_OR_COMMIT</tspan>] Finalize public webhook retry schema</text>
+    <text x="48" y="334" fill="#64748b">     Source: projects/api-v2.md:L29 (tsk-77d0, deferred 3x)</text>
+
+    <text x="48" y="372" fill="#f59e0b" font-weight="700">[DECISION LEDGER ALERTS]</text>
+    <text x="48" y="396" fill="#fca5a5">  ! [CONTRADICTION_SUSPECTED] ADR-2026-0008 — Single-Writer Queue (severity=high, notes/load-test.md)</text>
+    <text x="48" y="418" fill="#fde68a">  ! [REVIEW_DUE] ADR-2026-0003 — Zero-Dependency CLI Packaging (review_at overdue by 4d)</text>
+
+    <text x="48" y="450" fill="#a78bfa" font-weight="700">[RESURFACED MEMORY]</text>
+    <text x="48" y="470" fill="#e2e8f0">  * [[knowledge/concepts/wal-checkpointing.md]] (38.5d old, recall=0.34) — BM25=0.82, 2-hop-PPR=0.61</text>
+  </g>
+</svg>

@@ -30,6 +30,7 @@ import co_knowledge
 import co_lifecycle
 import co_orders
 import co_store
+import co_views
 
 BOUNDARY_STATEMENT = (
     "Local analytical index only: priority scores, graph centrality, contradiction alerts, "
@@ -245,6 +246,23 @@ def build_parser() -> argparse.ArgumentParser:
 
     # 13. doctor
     sub.add_parser("doctor", help="Run 12-point integrity, isolation, DAG, and privacy audit.")
+
+    # 14. triage
+    sub.add_parser("triage", help="Route unsorted Inbox captures, flag chronic deferrals, and check stale sessions.")
+
+    # 15. moc
+    p_moc = sub.add_parser("moc", help="Synthesize non-destructive Map of Content (MOC) for a project, area, cluster, or vault.")
+    p_moc.add_argument("--scope", default="all", help="Project/area slug, cluster integer ID, or 'all'.")
+    p_moc.add_argument("--write", action="store_true", help="Write/update fenced MOC block inside moc/<slug>-moc.md.")
+    p_moc.add_argument("--note", help="Custom relative Markdown path for --write.")
+
+    # 16. canvas
+    p_canv = sub.add_parser("canvas", help="Generate Obsidian JSON Canvas 1.0 visual Executive Command Board.")
+    p_canv.add_argument("--write-canvas", help="Optional relative .canvas path inside vault (e.g. dashboards/command.canvas).")
+
+    # 17. stats
+    p_stats = sub.add_parser("stats", help="Compute Say-Do commitment ratio, task velocity, ADR calibration, and graph density.")
+    p_stats.add_argument("--days", type=int, default=14, help="Telemetry lookback window in days (default: 14).")
 
     return parser
 
@@ -653,6 +671,34 @@ def run_cli(
             data = co_lifecycle.run_system_doctor(store, adapter, now=ref_now)
             if data["overall_status"] == "BLOCKED":
                 exit_code = 2
+
+        elif cmd == "triage":
+            data = co_views.run_inbox_triage(store, now=ref_now)
+
+        elif cmd == "moc":
+            data = co_views.generate_moc_atlas(
+                store,
+                adapter,
+                scope=args.scope,
+                write_note=args.write,
+                target_rel_path=args.note,
+                now=ref_now,
+            )
+
+        elif cmd == "canvas":
+            data = co_views.build_obsidian_canvas(
+                store,
+                adapter,
+                vault_canvas_rel=args.write_canvas,
+                now=ref_now,
+            )
+
+        elif cmd == "stats":
+            data = co_views.compute_telemetry_stats(
+                store,
+                window_days=args.days,
+                now=ref_now,
+            )
 
         else:
             raise co_store.BoundaryError(f"Unsupported command: {cmd}")
