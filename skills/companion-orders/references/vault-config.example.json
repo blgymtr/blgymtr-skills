@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "wip_limit": 3,
+  "default_cadence_days": 7,
+  "min_concept_words": 120,
+  "duplicate_jaccard_threshold": 0.45,
+  "priority_inheritance_gamma": 0.92,
+  "resurface_cooldown_days": 7,
+  "hook_default_budget_tokens": 1800
+}

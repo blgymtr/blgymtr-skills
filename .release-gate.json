@@ -167,6 +167,32 @@
         "py_compile",
         "skills/shipbroker-desk/scripts/voyage_estimate.py"
       ]
+    },
+    {
+      "name": "companion-orders-unit-tests",
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "skills/companion-orders/tests",
+        "-v"
+      ]
+    },
+    {
+      "name": "companion-orders-compile",
+      "command": [
+        "{python}",
+        "-m",
+        "py_compile",
+        "skills/companion-orders/scripts/companion_orders.py",
+        "skills/companion-orders/scripts/co_parser.py",
+        "skills/companion-orders/scripts/co_store.py",
+        "skills/companion-orders/scripts/co_orders.py",
+        "skills/companion-orders/scripts/co_knowledge.py",
+        "skills/companion-orders/scripts/co_lifecycle.py"
+      ]
     }
   ]
 }

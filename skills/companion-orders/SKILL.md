@@ -1,121 +1,48 @@
 ---
 name: companion-orders
-description: "High-functionality Second Brain Operating System, executive command, and autonomous companion engine for Ömer (blgymtr). Extends Avenox Beyin V3 with proactive daily orders, a formal Decision Ledger, P0-P3 task orchestration, deep knowledge graph linting, multi-pillar domain tracking (B2B Software, Trading, Health/Recovery), and automated session lifecycle management. Use when starting sessions, planning priorities, recording high-stakes decisions, evaluating trading setups, or performing vault memory audits."
+description: Index, audit, and prioritize any Markdown or Obsidian second-brain vault using external SQLite+FTS5 state, DAG task priority inheritance, project momentum/staleness diagnostics, bi-temporal ADR decision ledgers, PageRank/blind-spot graph analysis, Ebbinghaus memory resurfacing, and token-budgeted session hooks. Use when starting or closing working sessions, triaging competing priorities, recording falsifiable decisions, auditing vault graph hygiene, or distilling reusable rules and concepts. Do not use to store mutable runtime state inside the vault, overwrite historical session logs destructively, expose private/secret notes, or treat local priority scores as proof of external real-world facts.
 ---
 
-# ⚔️ COMPANION-ORDERS: İKİNCİ BEYİN İŞLETİM SİSTEMİ & EMİR KOMUTA MOTORU
+# Companion Orders
 
-> **"Gerçeklikten asla uzaklaşma. Boşa kürek çekmek yok."**  
-> `companion-orders`; Avenox Beyin V3 çekirdeği üzerine kurulan, pasif not tutmanın ötesine geçerek Ömer'in (`blgymtr`) tüm yaşam ve iş alanlarını (Yazılım/B2B, Trading, Sağlık, İkinci Beyin) proaktif bir icra gücüyle koordine eden en üst operasyonel sistemdir.
+Turn a passive Markdown or Obsidian vault into a deterministic, domain-agnostic executive operating system without polluting vault files or coupling to personal domains.
 
----
+## Non-negotiable boundaries
 
-## 1. AVENOX BEYİN İLE FARKLAR VE DERİNLİK
+- Keep all derived SQLite databases, locks, and JSON reports strictly outside `--vault` (`--state-dir` or OS local state directory).
+- Never embed hardcoded personal domains, usernames, or machine paths. Discover areas, projects, and clusters dynamically from frontmatter, folder topology, and link structure.
+- Redact secret values and exclude `visibility: private` or sensitive directories (`private`, `secrets`, `credentials`, `health`, `finance`, `tax`) from FTS5 search, resurfacing, and hook context.
+- Never overwrite `Last-Session.md` or ADR history destructively; prepend new session cards with archival compaction and append immutable `version_no + 1` revisions for decisions.
+- When `beyin.py` and `.beyin-runtime.json` exist in `--vault`, auto-activate `beyin-bridge` mode so note locking, SHA-256 verification, and shared sync remain conflict-free.
 
-Avenox Beyin temel depolama, basit arama (`context`) ve dosya CRUD (`note-read`, `note-edit`) işlemleri sağlarken; **`companion-orders`** şu üst katman yeteneklerini ekler:
+## Workflow
 
-| Özellik | Avenox Beyin V3 | Companion-Orders OS |
-|---|---|---|
-| **Çalışma Modeli** | Pasif (sorulunca arar) | **Proaktif (Emir, öncelik ve darboğaz belirler)** |
-| **Karar Mekanizması** | Yok (yalnız not tutar) | **Karar Kütüğü (Context, Opsiyon, Seçim, İptal Şartı)** |
-| **Görev Mimarisi** | Düz metin / temel liste | **P0 (Kritik/Bugün) – P3 (Icebox) Matrisi** |
-| **Bağlantı & Graf Denetimi** | Basit lint | **Derin Wikilink Lint, Yetim Not (Orphan) Avcısı** |
-| **Alan Odakları** | Genel PARA | **B2B Yazılım, Trading Desk, Post-Op Sağlık Rejimi** |
-| **Seans Yönetimi** | Manuel Last-Session | **Otomatik Başlangıç Brifingi & Kapanış Senkronu** |
+1. Audit vault health, isolation, and active focus before planning work (see [references/architecture-and-boundaries.md](references/architecture-and-boundaries.md)):
 
----
+   ```powershell
+   python scripts/companion_orders.py --vault <vault-path> --json doctor
+   python scripts/companion_orders.py --vault <vault-path> --json brief
+   ```
 
-## 2. EMİR KOMUTA KANUNLARI VE KARAR MATRİSİ
+2. Resolve multi-task dependencies, daily capacity, or 3+ competing options using [references/scoring-and-algorithms.md](references/scoring-and-algorithms.md):
 
-Ömer'in kendi ifadesiyle en kritik zaafı: *"Dışarıdaki her şeyi yapmak istemek ve bu yüzden kararsız kalabilmek."*  
-`companion-orders` bu duruma karşı şu 3 demir kuralı tavizsiz uygular:
+   ```powershell
+   python scripts/companion_orders.py --vault <vault-path> --json orders plan --budget-hours 6 --max-p0 2
+   python scripts/companion_orders.py --vault <vault-path> --json orders knife --candidates-json <options.json> --lock-decision
+   ```
 
-### Kanun I: İkili Bıçak Protokolü (The Binary Knife)
-Kararsızlık anında asla 3 veya daha fazla seçenek tartışılmaz. Companion:
-1. Seçenekleri derhal **en güçlü 2 alternatife** indirir.
-2. Kendi net gerekçeli tavsiyesini tek cümleyle ortaya koyar.
-3. Seçim yapıldıktan sonra karar `py -3 orders.py decision new` ile Decision Ledger'a kilitlenir; geriye dönüp oyalanmak yasaktır.
+3. Track falsifiable decisions, inspect graph blind spots, resurface forgotten context, and quarantine session learnings via [references/decision-and-distill-protocol.md](references/decision-and-distill-protocol.md):
 
-### Kanun II: Fayda ve Dağıtım Filtresi (The Utility & Distribution Gate)
-Geliştirilecek her yazılım veya harcanacak her zaman dilimi şu filtreye tabidir:
-* *Bu iş Yük Portföyü'nün B2B dağıtımına veya doğrudan nakit akışına hizmet ediyor mu?*
-* *Bu iş fon hesapları disiplinini koruyor mu?*
-* *Bu iş fiziksel/zihinsel iyileşme rejimine zarar veriyor mu?*  
-Cevap olumsuzsa, fikir derhal `notes/fikir-havuzu.md` dosyasına park edilir; mevcut odak dağıtılamaz.
+   ```powershell
+   python scripts/companion_orders.py --vault <vault-path> --json decision check
+   python scripts/companion_orders.py --vault <vault-path> --json lint --strict
+   python scripts/companion_orders.py --vault <vault-path> --json resurface --query "<active-topic>"
+   python scripts/companion_orders.py --vault <vault-path> --json session end --summary "<work-done>" --next-step "<next-action>"
+   ```
 
-### Kanun III: Boşa Kürek Çekmeme Disiplini (No Fluff, Pure Empirical Reality)
-Ajan, Ömer'e içi boş motivasyon cümleleri kuramaz. Eksik, geciken iş, hatalı işlem veya kırık bağlantı neyse cerrahi bir açıklıkla masaya konur.
+## Required conclusion labels
 
----
-
-## 3. YAŞAM VE OPERASYON SÜTUNLARI
-
-### Sütun I: B2B Yazılım & App Store (Yük Portföyü)
-* **Durum:** App Store'da yayında (5.0 puan, ~100 organik indirme).
-* **Asıl Darboğaz:** Kod eksikliği değil; doğrudan gemi brokerlerine ulaşım, B2B satış ve ilk kurumsal gelir.
-* **Kural:** Yeni bir kod satırı yazmadan önce, mevcut uygulamanın hedef kitlesiyle (LinkedIn, brokerlik kurs çevresi) temas kurulmalıdır.
-* **Kılavuz:** `references/software_distribution_sop.md`
-
-### Sütun II: Quantitative & Discretionary Trading Desk
-* **Model:** ICT / MMXM, DWC Mentorship.
-* **Enstrümanlar:** EURUSD gibi majör pariteler ve ABD endeksleri.
-* **Risk Kuralı:** Max %0.5 – %1.0 fon riski. Günlük %1.5 zararda ekran derhal kilitlenir.
-* **Kılavuz:** `references/trading_mastery_rules.md`
-
-### Sütun III: Sağlık, İyileşme ve Biyolojik Disiplin
-* **Rejim:** Laparoskopik kasık fıtığı cerrahisi sonrası nükssüz toparlanma.
-* **Kural:** 45 dakikada bir ayağa kalkma, günde 2x 25-30 dk yürüyüş, intraabdominal basınç yasağı, 06:00-07:00 uyanış ve HRV takibi.
-* **Kılavuz:** `references/recovery_ergonomics_protocol.md`
-
-### Sütun IV: İkinci Beyin & Hafıza Hijyeni
-* **Kural:** Her çalışma seansı sonunda `Last-Session.md` güncellenir, `Threads.md` senkronize edilir, `beyin.py sync` çalıştırılır ve kaynak bağlantılı receipt verilir.
-
----
-
-## 4. COMPANION-ORDERS CLI MOTORU (`orders.py`)
-
-Companion-orders, vault üzerinde tam yetkili bağımsız bir CLI motoruna (`orders.py`) sahiptir:
-
-```bash
-# Günlük emir komuta ve çoklu sütun brifingi
-py -3 .agents/skills/companion-orders/scripts/orders.py brief
-
-# Karar Kütüğü (Decision Ledger): Yeni karar ekleme veya listeleme
-py -3 .agents/skills/companion-orders/scripts/orders.py decision list
-py -3 .agents/skills/companion-orders/scripts/orders.py decision new --title "X Kararı" --chosen "Y" --reason "Z"
-
-# P0-P3 Görev Motoru
-py -3 .agents/skills/companion-orders/scripts/orders.py task list
-py -3 .agents/skills/companion-orders/scripts/orders.py task add --prio P0 --text "Broker görüşmesi"
-
-# Vault Bilgi Grafiği ve Kırık Wikilink Taraması
-py -3 .agents/skills/companion-orders/scripts/orders.py lint
-
-# Seans Döngüsü (Başlatma / Kapatma)
-py -3 .agents/skills/companion-orders/scripts/orders.py session start
-py -3 .agents/skills/companion-orders/scripts/orders.py session end --note "İş tamamlandı" --next-step "Sonraki adım"
-
-# Trading Kontrol Listesi & Risk Hesabı
-py -3 .agents/skills/companion-orders/scripts/orders.py trading checklist
-py -3 .agents/skills/companion-orders/scripts/orders.py trading risk --account 100000 --risk-pct 0.5
-
-# Sağlık ve İyileşme Takibi
-py -3 .agents/skills/companion-orders/scripts/orders.py health
-
-# 15-Nokta Tam Sistem Denetimi
-py -3 .agents/skills/companion-orders/scripts/orders.py doctor
-```
-
----
-
-## 5. SEANS BAŞLANGIÇ VE BİTİŞ STANDARDI
-
-1. **Ajan Oturuma Girdiğinde:**  
-   Doğrudan `orders.py brief` mantığını çalıştırır:
-   - Neredeyiz?
-   - Açık engel/darboğaz ne?
-   - Bugünün tek P0 emri ne?
-2. **Kullanıcı Kararsız Kaldığında:**  
-   Seçenekleri 2'ye indirir, gerekçeli tavsiyeyi verir ve onay sonrası Decision Ledger'a işler.
-3. **Oturum Bittiğinde:**  
-   `Last-Session.md` oturum kartını en üste yazar, `Threads.md` günceller, `beyin.py sync` tetikler ve kısa makbuzunu sunar.
+- System & lint gate: `VERIFIED_HEALTHY`, `HEALTHY_WITH_WARNINGS`, or `BLOCKED`
+- Project diagnostics: `FLOWING`, `STEADY`, `BIKESHEDDING`, `SCOPE_CREEP`, `NEGLECTED_COMMITMENT`, `BLOCKED`, or `IDLE`
+- Order & decision flags: `PRIORITY_INHERITED`, `OVERDUE`, `KILL_OR_COMMIT`, `SPLIT_REQUIRED`, `CLEAR_WINNER`, `CLOSE_CALL_COMMIT_ONE`, `REVIEW_DUE`, `CONTRADICTION_SUSPECTED`
+- Distillation gate: `PROMOTE_NEW`, `MERGE_RECOMMENDED`, or `SUPERSEDE_ADR_REQUIRED`

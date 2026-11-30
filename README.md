@@ -33,6 +33,7 @@ Installation paths differ between agent harnesses. Compatibility is claimed only
 | [appstore-launch](skills/appstore-launch) | Validates signing/archive, physical-device behavior, privacy, permissions, metadata, public URLs, account lifecycle, and purchase evidence before a human App Store submission decision. | Windows tested |
 | [idea-kill-test](skills/idea-kill-test) | Stress-tests App Store, Etsy, SaaS, and digital-product ideas against sourced customer pain, payment, distribution, competition, feasibility, retention, and explicit kill conditions. | Windows tested |
 | [shipbroker-desk](skills/shipbroker-desk) | Supports voyage/TCE estimation, source-dated fixture comparison, assumption tracking, unit checks, negotiation preparation, and non-binding broker correspondence. | Windows tested |
+| [companion-orders](skills/companion-orders) | Indexes, audits, and prioritizes any Markdown or Obsidian second-brain vault with external SQLite+FTS5 state, DAG priority inheritance, bi-temporal ADR decision ledgers, PageRank/blind-spot graph analysis, and Ebbinghaus resurfacing. | Windows tested |
 
 Future additions will be driven by repeated real workflows and demonstrated failure modes rather than catalogue size.
 
