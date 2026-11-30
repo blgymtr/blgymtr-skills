@@ -41,6 +41,8 @@ Turn a passive Markdown or Obsidian vault into a deterministic, domain-agnostic 
    python scripts/companion_orders.py --vault <vault-path> --json canvas --write-canvas dashboards/command.canvas
    python scripts/companion_orders.py --vault <vault-path> --json resurface --query "<active-topic>"
    python scripts/companion_orders.py --vault <vault-path> --json stats --days 14
+   python scripts/companion_orders.py --vault <vault-path> --json retro --days 7
+   python scripts/companion_orders.py --vault <vault-path> cockpit --port 8765 --open
    python scripts/companion_orders.py --vault <vault-path> --json session end --summary "<work-done>" --next-step "<next-action>"
    ```
 

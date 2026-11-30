@@ -522,6 +522,57 @@ class CompanionOrdersTestSuite(unittest.TestCase):
         self.assertEqual(st_res["data"]["sessions"]["say_do_ratio"], 1.0)
         self.assertGreaterEqual(st_res["data"]["tasks"]["completed_in_window"], 1)
 
+    def test_cockpit_html_export_privacy_and_vault_boundary(self) -> None:
+        self._write_vault_file("projects/core.md", "---\nproject: core\n---\n# Core\n- [ ] Build graph UI #P0\n")
+        self._write_vault_file("private/secret-note.md", "# Private\nTopSecretCockpitString99\n")
+
+        # Exporting inside vault must be blocked
+        bad_code, _ = self._run_json("cockpit", "--export-html", str(self.vault / "inside.html"))
+        self.assertEqual(bad_code, 2)
+
+        # Exporting outside vault succeeds and excludes private data
+        out_html = self.base / "cockpit_snapshot.html"
+        ok_code, ok_res = self._run_json("cockpit", "--export-html", str(out_html))
+        self.assertEqual(ok_code, 0)
+        self.assertTrue(out_html.is_file())
+        html_text = out_html.read_text(encoding="utf-8")
+        self.assertIn("Brain Control Cockpit", html_text)
+        self.assertNotIn("TopSecretCockpitString99", html_text)
+        self.assertGreaterEqual(ok_res["data"]["graph_nodes"], 1)
+
+    def test_hook_installer_coexists_with_existing_hooks_and_retro(self) -> None:
+        # Seed pre-existing beyin-v3 hook entries
+        claude_cfg = self.vault / ".claude" / "settings.local.json"
+        claude_cfg.parent.mkdir(parents=True, exist_ok=True)
+        claude_cfg.write_text(
+            json.dumps({"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "python beyin_v3_hook.py"}]}]}}),
+            encoding="utf-8",
+        )
+        ag_cfg = self.vault / ".agents" / "hooks.json"
+        ag_cfg.parent.mkdir(parents=True, exist_ok=True)
+        ag_cfg.write_text(
+            json.dumps({"hooks": {"PreInvocation": [{"name": "beyin-v3", "command": "python beyin_v3_hook.py"}]}}),
+            encoding="utf-8",
+        )
+
+        i_code, _ = self._run_json("install-hooks", "--target", "all")
+        self.assertEqual(i_code, 0)
+        installed_claude = claude_cfg.read_text(encoding="utf-8")
+        self.assertIn("beyin_v3_hook.py", installed_claude)
+        self.assertIn("companion_orders.py", installed_claude)
+
+        # Uninstall removes only companion_orders.py, preserving beyin_v3_hook.py
+        u_code, _ = self._run_json("uninstall-hooks", "--target", "all")
+        self.assertEqual(u_code, 0)
+        after_uninstall = claude_cfg.read_text(encoding="utf-8")
+        self.assertIn("beyin_v3_hook.py", after_uninstall)
+        self.assertNotIn("companion_orders.py", after_uninstall)
+
+        # Verify retro command
+        r_code, r_res = self._run_json("retro", "--days", "7")
+        self.assertEqual(r_code, 0)
+        self.assertIn("Brain Retrospective", r_res["data"]["markdown_report"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -26,6 +26,8 @@ import io
 import json
 from typing import Any, Callable, Mapping, Sequence
 
+import co_cockpit
+import co_hooks_retro
 import co_knowledge
 import co_lifecycle
 import co_orders
@@ -263,6 +265,24 @@ def build_parser() -> argparse.ArgumentParser:
     # 17. stats
     p_stats = sub.add_parser("stats", help="Compute Say-Do commitment ratio, task velocity, ADR calibration, and graph density.")
     p_stats.add_argument("--days", type=int, default=14, help="Telemetry lookback window in days (default: 14).")
+
+    # 18. cockpit
+    p_cockpit = sub.add_parser("cockpit", help="Launch 127.0.0.1 interactive graphical Brain Control Cockpit or export standalone HTML.")
+    p_cockpit.add_argument("--port", type=int, default=8765, help="Localhost port (default: 8765).")
+    p_cockpit.add_argument("--open", action="store_true", help="Open default browser automatically.")
+    p_cockpit.add_argument("--export-html", help="Export standalone interactive HTML dashboard outside the vault instead of serving.")
+
+    # 19. install-hooks & uninstall-hooks
+    p_ihook = sub.add_parser("install-hooks", help="Non-destructively install bounded context hooks (backs up existing settings).")
+    p_ihook.add_argument("--target", default="all", choices=["claude", "antigravity", "all"])
+    p_ihook.add_argument("--budget-tokens", type=int, default=1600)
+
+    p_uhook = sub.add_parser("uninstall-hooks", help="Cleanly remove companion-orders hook entries without touching other hooks.")
+    p_uhook.add_argument("--target", default="all", choices=["claude", "antigravity", "all"])
+
+    # 20. retro
+    p_retro = sub.add_parser("retro", help="Synthesize evidence-backed weekly retrospective across tasks, ADRs, and graph.")
+    p_retro.add_argument("--days", type=int, default=7)
 
     return parser
 
@@ -695,6 +715,44 @@ def run_cli(
 
         elif cmd == "stats":
             data = co_views.compute_telemetry_stats(
+                store,
+                window_days=args.days,
+                now=ref_now,
+            )
+
+        elif cmd == "cockpit":
+            if args.export_html:
+                data = co_cockpit.export_cockpit_snapshot_html(
+                    store,
+                    adapter,
+                    Path(args.export_html),
+                    now=ref_now,
+                )
+            else:
+                store.close()
+                rc = co_cockpit.serve_cockpit_http(
+                    vault_root,
+                    state_dir,
+                    backend=args.backend,
+                    port=args.port,
+                    open_browser=args.open,
+                )
+                return rc, ""
+
+        elif cmd in {"install-hooks", "uninstall-hooks"}:
+            act = "install" if cmd == "install-hooks" else "uninstall"
+            b_tok = getattr(args, "budget_tokens", 1600)
+            data = co_hooks_retro.manage_hooks(
+                vault_root,
+                Path(__file__).resolve(),
+                action=act,
+                target=args.target,
+                budget_tokens=b_tok,
+                now=ref_now,
+            )
+
+        elif cmd == "retro":
+            data = co_hooks_retro.generate_retrospective(
                 store,
                 window_days=args.days,
                 now=ref_now,

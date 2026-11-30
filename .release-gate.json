@@ -192,7 +192,9 @@
         "skills/companion-orders/scripts/co_orders.py",
         "skills/companion-orders/scripts/co_knowledge.py",
         "skills/companion-orders/scripts/co_lifecycle.py",
-        "skills/companion-orders/scripts/co_views.py"
+        "skills/companion-orders/scripts/co_views.py",
+        "skills/companion-orders/scripts/co_cockpit.py",
+        "skills/companion-orders/scripts/co_hooks_retro.py"
       ]
     }
   ]

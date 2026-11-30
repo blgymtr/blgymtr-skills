@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="260" viewBox="0 0 1280 260" role="img" aria-label="blgymtr-skills: Deterministic Agent Skills &amp; Brain Control OS">
+  <title>blgymtr-skills — Deterministic Agent Skills &amp; Second-Brain Control Systems</title>
+  <rect width="1280" height="260" fill="#0f172a"/>
+  <rect x="14" y="14" width="1252" height="232" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <g stroke="#2dd4bf" stroke-width="2" fill="none" opacity="0.65">
+    <path d="M56 64 C160 64 210 130 310 130"/>
+    <path d="M56 130 L310 130"/>
+    <path d="M56 196 C160 196 210 130 310 130"/>
+  </g>
+  <circle cx="56" cy="64" r="6" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="56" cy="130" r="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="56" cy="196" r="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="310" cy="130" r="22" fill="#2dd4bf" opacity="0.16"/>
+  <circle cx="310" cy="130" r="10" fill="#2dd4bf"/>
+
+  <text x="368" y="108" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="46" fill="#f8fafc" font-weight="700">blgymtr-skills</text>
+  <text x="370" y="152" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" fill="#2dd4bf" font-weight="600">Deterministic agent skills, verification gates, and visual Second-Brain OS.</text>
+  <text x="370" y="188" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#94a3b8">Python 3.11+ Standard Library  ·  Zero External Dependencies  ·  Strict Redaction &amp; Release Gates</text>
+</svg>

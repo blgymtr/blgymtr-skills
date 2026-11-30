@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="companion-orders Interactive Brain Control Cockpit UI">
+  <title>companion-orders // Interactive Brain Control Cockpit (127.0.0.1:8765)</title>
+  <rect width="1280" height="720" fill="#060911"/>
+
+  <!-- Outer Browser Frame -->
+  <rect x="18" y="16" width="1244" height="688" rx="14" fill="#090d16" stroke="#283548" stroke-width="2"/>
+
+  <!-- Top App Bar -->
+  <rect x="18" y="16" width="1244" height="48" rx="14" fill="#111827"/>
+  <rect x="18" y="46" width="1244" height="18" fill="#111827"/>
+  <line x1="18" y1="64" x2="1262" y2="64" stroke="#283548" stroke-width="1.5"/>
+  <circle cx="42" cy="40" r="6" fill="#ef4444"/>
+  <circle cx="62" cy="40" r="6" fill="#f59e0b"/>
+  <circle cx="82" cy="40" r="6" fill="#10b981"/>
+  <circle cx="114" cy="40" r="6" fill="#2dd4bf"/>
+  <text x="128" y="45" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#f8fafc" font-weight="700">companion-orders</text>
+  <text x="272" y="45" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#94a3b8">// Brain Control Cockpit (127.0.0.1:8765)</text>
+
+  <rect x="572" y="28" width="146" height="24" rx="5" fill="#1e293b" stroke="#334155"/>
+  <text x="645" y="44" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11" fill="#2dd4bf" text-anchor="middle">LIVE · beyin-bridge</text>
+
+  <rect x="920" y="26" width="166" height="28" rx="6" fill="#090d16" stroke="#334155"/>
+  <text x="932" y="44" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#64748b">Filter graph &amp; orders...</text>
+
+  <rect x="1096" y="26" width="76" height="28" rx="6" fill="#0d3d38" stroke="#2dd4bf"/>
+  <text x="1134" y="44" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#2dd4bf" font-weight="700" text-anchor="middle">↻ Sync</text>
+
+  <rect x="1180" y="26" width="64" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="1212" y="44" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="11.5" fill="#e2e8f0" font-weight="700" text-anchor="middle">TR / EN</text>
+
+  <!-- Navigation Tabs -->
+  <rect x="18" y="65" width="1244" height="38" fill="#0c121e"/>
+  <line x1="18" y1="103" x2="1262" y2="103" stroke="#283548" stroke-width="1"/>
+  <rect x="36" y="70" width="242" height="28" rx="6" fill="#1e293b" stroke="#2dd4bf" stroke-width="1.4"/>
+  <text x="157" y="88" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#f8fafc" font-weight="600" text-anchor="middle">1. Beyin Grafiği &amp; Emir Komuta</text>
+  <text x="415" y="88" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#94a3b8" text-anchor="middle">2. Karar Kütüğü (ADR) &amp; Binary Knife</text>
+  <text x="695" y="88" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#94a3b8" text-anchor="middle">3. Triage, Damıtım &amp; Sistem Doktoru</text>
+
+  <!-- 5 RADIAL KPI CARDS -->
+  <!-- KPI 1 -->
+  <rect x="36" y="114" width="230" height="70" rx="9" fill="#111827" stroke="#283548"/>
+  <text x="50" y="133" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" fill="#94a3b8" font-weight="600">FOCUS &amp; WIP</text>
+  <text x="50" y="157" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="20" fill="#10b981" font-weight="700">3 / 3</text>
+  <text x="50" y="173" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#94a3b8">FOCUSED (Entropy 0.34)</text>
+  <circle cx="234" cy="149" r="17" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <circle cx="234" cy="149" r="17" fill="none" stroke="#10b981" stroke-width="5" stroke-dasharray="76 107" stroke-linecap="round" transform="rotate(-90 234 149)"/>
+
+  <!-- KPI 2 -->
+  <rect x="278" y="114" width="230" height="70" rx="9" fill="#111827" stroke="#283548"/>
+  <text x="292" y="133" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" fill="#94a3b8" font-weight="600">READY ORDERS</text>
+  <text x="292" y="157" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="20" fill="#2dd4bf" font-weight="700">8</text>
+  <text x="292" y="173" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#94a3b8">P0: 2 · P1: 4 · Inherited: 1</text>
+  <circle cx="476" cy="149" r="17" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <circle cx="476" cy="149" r="17" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-dasharray="84 107" stroke-linecap="round" transform="rotate(-90 476 149)"/>
+
+  <!-- KPI 3 -->
+  <rect x="520" y="114" width="230" height="70" rx="9" fill="#111827" stroke="#283548"/>
+  <text x="534" y="133" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" fill="#94a3b8" font-weight="600">SAY-DO INTEGRITY</text>
+  <text x="534" y="157" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="20" fill="#38bdf8" font-weight="700">92%</text>
+  <text x="534" y="173" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#94a3b8">14d Net Burn: +6 closed</text>
+  <circle cx="718" cy="149" r="17" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <circle cx="718" cy="149" r="17" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="96 107" stroke-linecap="round" transform="rotate(-90 718 149)"/>
+
+  <!-- KPI 4 -->
+  <rect x="762" y="114" width="230" height="70" rx="9" fill="#111827" stroke="#283548"/>
+  <text x="776" y="133" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" fill="#94a3b8" font-weight="600">ADR LEDGER ALERTS</text>
+  <text x="776" y="157" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="20" fill="#f59e0b" font-weight="700">1</text>
+  <text x="776" y="173" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#94a3b8">11 Active · 1 Contradiction</text>
+  <circle cx="960" cy="149" r="17" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <circle cx="960" cy="149" r="17" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="32 107" stroke-linecap="round" transform="rotate(-90 960 149)"/>
+
+  <!-- KPI 5 -->
+  <rect x="1004" y="114" width="240" height="70" rx="9" fill="#111827" stroke="#283548"/>
+  <text x="1018" y="133" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10.5" fill="#94a3b8" font-weight="600">BRAIN CONNECTIVITY</text>
+  <text x="1018" y="157" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="20" fill="#a78bfa" font-weight="700">96%</text>
+  <text x="1018" y="173" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#94a3b8">184 notes · 412 wikilinks</text>
+  <circle cx="1212" cy="149" r="17" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <circle cx="1212" cy="149" r="17" fill="none" stroke="#a78bfa" stroke-width="5" stroke-dasharray="101 107" stroke-linecap="round" transform="rotate(-90 1212 149)"/>
+
+  <!-- LEFT MAIN CARD: INTERACTIVE FORCE-DIRECTED GRAPH -->
+  <rect x="36" y="196" width="680" height="492" rx="10" fill="#111827" stroke="#283548"/>
+  <text x="54" y="222" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#38bdf8" font-weight="700">Canlı Etkileşimli Bilgi Grafiği (PageRank · HITS · Kör Noktalar)</text>
+  <rect x="526" y="205" width="96" height="24" rx="5" fill="#1e293b" stroke="#334155"/>
+  <text x="574" y="221" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">All Nodes ▾</text>
+  <rect x="628" y="205" width="72" height="24" rx="5" fill="#1e293b" stroke="#334155"/>
+  <text x="664" y="221" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">Reset</text>
+
+  <!-- Graph Canvas Area -->
+  <rect x="52" y="236" width="648" height="314" rx="8" fill="#070a12" stroke="#1e293b"/>
+
+  <!-- Graph Edges -->
+  <g stroke="#334155" stroke-width="1.3">
+    <line x1="210" y1="325" x2="365" y2="375"/>
+    <line x1="150" y1="415" x2="210" y2="325"/>
+    <line x1="150" y1="415" x2="265" y2="465"/>
+    <line x1="265" y1="465" x2="365" y2="375"/>
+    <line x1="495" y1="305" x2="365" y2="375"/>
+    <line x1="565" y1="410" x2="495" y2="305"/>
+    <line x1="565" y1="410" x2="465" y2="480"/>
+    <line x1="125" y1="285" x2="210" y2="325"/>
+    <line x1="615" y1="305" x2="495" y2="305"/>
+  </g>
+  <!-- Highlighted edges connected to Selected Node (365, 375) -->
+  <g stroke="#2dd4bf" stroke-width="2.2">
+    <line x1="210" y1="325" x2="365" y2="375"/>
+    <line x1="495" y1="305" x2="365" y2="375"/>
+    <line x1="365" y1="375" x2="395" y2="278"/>
+    <line x1="365" y1="375" x2="465" y2="480"/>
+  </g>
+
+  <!-- Cluster 1 Nodes (Teal) -->
+  <circle cx="125" cy="285" r="7" fill="#2dd4bf"/>
+  <text x="137" y="289" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11" fill="#94a3b8">wal-tuning</text>
+
+  <circle cx="210" cy="325" r="12" fill="#2dd4bf" stroke="#090d16" stroke-width="2"/>
+  <text x="227" y="329" font-family="-apple-system,'Segoe UI',sans-serif" font-size="12" fill="#e2e8f0" font-weight="600">storage-core</text>
+
+  <circle cx="150" cy="415" r="8" fill="#2dd4bf"/>
+  <text x="163" y="419" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11" fill="#94a3b8">fsync-locks</text>
+
+  <circle cx="265" cy="465" r="9" fill="#2dd4bf"/>
+  <text x="279" y="469" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11" fill="#cbd5e1">ADR-0008</text>
+
+  <!-- Selected Bridge Hub Node (Center) -->
+  <circle cx="365" cy="375" r="22" fill="#2dd4bf" opacity="0.18"/>
+  <circle cx="365" cy="375" r="15" fill="#38bdf8" stroke="#ffffff" stroke-width="2.8"/>
+  <text x="386" y="379" font-family="-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#ffffff" font-weight="700">index-architecture</text>
+
+  <!-- Blind Spot Node (Dashed Amber!) -->
+  <circle cx="395" cy="278" r="13" fill="#2b2110" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="4,3"/>
+  <text x="414" y="276" font-family="-apple-system,'Segoe UI',sans-serif" font-size="12" fill="#fbbf24" font-weight="700">[[distributed-lock]]</text>
+  <text x="414" y="291" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#f59e0b">BLIND SPOT (7 inbound refs)</text>
+
+  <!-- Cluster 2 Nodes (Purple) -->
+  <circle cx="495" cy="305" r="11" fill="#a78bfa"/>
+  <text x="511" y="309" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11.5" fill="#e2e8f0">hook-knapsack</text>
+
+  <circle cx="615" cy="305" r="7" fill="#a78bfa"/>
+  <text x="585" y="289" font-family="-apple-system,'Segoe UI',sans-serif" font-size="10.5" fill="#94a3b8">token-budget</text>
+
+  <circle cx="565" cy="410" r="10" fill="#10b981"/>
+  <text x="580" y="414" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11.5" fill="#e2e8f0">api-v2</text>
+
+  <circle cx="465" cy="480" r="9" fill="#10b981"/>
+  <text x="479" y="484" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11" fill="#cbd5e1">webhook-retry</text>
+
+  <!-- Node Centrality Bar Inspector -->
+  <rect x="52" y="560" width="648" height="114" rx="8" fill="#0c121e" stroke="#283548"/>
+  <text x="68" y="582" font-family="-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#f8fafc" font-weight="700">Selected Node: index-architecture</text>
+  <text x="315" y="582" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#2dd4bf">Cluster #1 · Backlinks: 14 · Outbound: 9 · Words: 640</text>
+
+  <text x="68" y="606" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11" fill="#94a3b8">Graph Score</text>
+  <rect x="148" y="598" width="180" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="148" y="598" width="160" height="7" rx="3.5" fill="#2dd4bf"/>
+  <text x="336" y="606" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#e2e8f0">0.89</text>
+
+  <text x="386" y="606" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11" fill="#94a3b8">Authority</text>
+  <rect x="454" y="598" width="180" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="454" y="598" width="151" height="7" rx="3.5" fill="#38bdf8"/>
+  <text x="642" y="606" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#e2e8f0">0.84</text>
+
+  <text x="68" y="632" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11" fill="#94a3b8">Cross-Bridge</text>
+  <rect x="148" y="624" width="180" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="148" y="624" width="135" height="7" rx="3.5" fill="#a78bfa"/>
+  <text x="336" y="632" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#e2e8f0">0.75</text>
+
+  <text x="386" y="632" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11" fill="#94a3b8">PageRank</text>
+  <rect x="454" y="624" width="180" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="454" y="624" width="166" height="7" rx="3.5" fill="#10b981"/>
+  <text x="642" y="632" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#e2e8f0">0.92</text>
+
+  <text x="68" y="658" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#64748b">Path: knowledge/concepts/index-architecture.md · Bridges Cluster #1 (Storage) ↔ Cluster #2 (Hooks)</text>
+
+  <!-- RIGHT TOP CARD: 2D MOMENTUM VS STALENESS QUADRANT -->
+  <rect x="730" y="196" width="514" height="218" rx="10" fill="#111827" stroke="#283548"/>
+  <text x="748" y="222" font-family="-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#38bdf8" font-weight="700">Proje İvme (Momentum) vs. Bayatlama Matrisi</text>
+
+  <rect x="748" y="234" width="478" height="164" rx="8" fill="#070a12" stroke="#1e293b"/>
+  <rect x="780" y="244" width="215" height="68" fill="#10b981" opacity="0.08"/>
+  <rect x="995" y="312" width="215" height="68" fill="#ef4444" opacity="0.09"/>
+  <line x1="995" y1="244" x2="995" y2="380" stroke="#1e293b" stroke-dasharray="4,3"/>
+  <line x1="780" y1="312" x2="1210" y2="312" stroke="#1e293b" stroke-dasharray="4,3"/>
+  <text x="788" y="259" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#10b981" font-weight="700">FLOWING</text>
+  <text x="1095" y="373" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#f87171" font-weight="700">BIKESHEDDING</text>
+
+  <circle cx="832" cy="268" r="7" fill="#10b981"/>
+  <text x="844" y="272" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11.5" fill="#e2e8f0">storage-core (M=0.81)</text>
+
+  <circle cx="945" cy="302" r="7" fill="#38bdf8"/>
+  <text x="957" y="306" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11.5" fill="#e2e8f0">api-v2 (M=0.49)</text>
+
+  <circle cx="1115" cy="348" r="7" fill="#ef4444"/>
+  <text x="1032" y="345" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11.5" fill="#fca5a5">docs-portal (0 closed)</text>
+
+  <text x="995" y="394" font-family="-apple-system,'Segoe UI',sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">Weibull Output Staleness (0 → 1)</text>
+
+  <!-- RIGHT BOTTOM CARD: LIVE EXECUTIVE ORDERS CONTROL DECK -->
+  <rect x="730" y="426" width="514" height="262" rx="10" fill="#111827" stroke="#283548"/>
+  <text x="748" y="452" font-family="-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#38bdf8" font-weight="700">İcra Emirleri &amp; Doğrudan Beyin Kontrolü</text>
+
+  <!-- Quick Add Order Bar -->
+  <rect x="748" y="464" width="346" height="28" rx="6" fill="#090d16" stroke="#334155"/>
+  <text x="760" y="482" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11.5" fill="#64748b">Yeni görev / emir ekle (Markdown'a kilitli yazar)...</text>
+  <rect x="1100" y="464" width="52" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="1126" y="482" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#f8fafc" text-anchor="middle">P0 ▾</text>
+  <rect x="1158" y="464" width="68" height="28" rx="6" fill="#0d3d38" stroke="#2dd4bf"/>
+  <text x="1192" y="482" font-family="-apple-system,'Segoe UI',sans-serif" font-size="11.5" fill="#2dd4bf" font-weight="700" text-anchor="middle">+ Ekle</text>
+
+  <!-- Order Item 1 -->
+  <rect x="748" y="502" width="478" height="80" rx="7" fill="#0c121e" stroke="#283548"/>
+  <rect x="748" y="502" width="4" height="80" rx="2" fill="#2dd4bf"/>
+  <text x="762" y="523" font-family="-apple-system,'Segoe UI',sans-serif" font-size="12.5" fill="#f8fafc" font-weight="700">[P2→eff:36.8] Build migration test fixture</text>
+  <rect x="1038" y="509" width="124" height="18" rx="4" fill="#0b3b3a" stroke="#2dd4bf" stroke-width="0.8"/>
+  <text x="1100" y="522" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#2dd4bf" text-anchor="middle">PRIORITY_INHERITED</text>
+  <text x="1172" y="522" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#38bdf8" font-weight="700">74.2</text>
+  <text x="762" y="544" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#64748b">projects/storage-core.md:L18 · unblocks P0 tsk-91a4</text>
+
+  <rect x="1048" y="552" width="48" height="22" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="1072" y="567" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#cbd5e1" text-anchor="middle">P2 ▾</text>
+  <rect x="1102" y="552" width="34" height="22" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="1119" y="567" font-family="-apple-system,'Segoe UI',sans-serif" font-size="10.5" fill="#cbd5e1" text-anchor="middle">▶</text>
+  <rect x="1142" y="552" width="72" height="22" rx="4" fill="#0d3d38" stroke="#2dd4bf"/>
+  <text x="1178" y="567" font-family="-apple-system,'Segoe UI',sans-serif" font-size="10.5" fill="#2dd4bf" font-weight="700" text-anchor="middle">✓ Done</text>
+
+  <!-- Order Item 2 -->
+  <rect x="748" y="592" width="478" height="80" rx="7" fill="#0c121e" stroke="#283548"/>
+  <rect x="748" y="592" width="4" height="80" rx="2" fill="#ef4444"/>
+  <text x="762" y="613" font-family="-apple-system,'Segoe UI',sans-serif" font-size="12.5" fill="#f8fafc" font-weight="700">[P0→eff:40.0] Remove table lock during WAL checkpoint</text>
+  <rect x="1102" y="599" width="60" height="18" rx="4" fill="#3b1319"/>
+  <text x="1132" y="612" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#fca5a5" text-anchor="middle">OVERDUE</text>
+  <text x="1172" y="612" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#38bdf8" font-weight="700">68.9</text>
+  <text x="762" y="634" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#64748b">projects/storage-core.md:L11 · est 45m</text>
+
+  <rect x="1048" y="642" width="48" height="22" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="1072" y="657" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#cbd5e1" text-anchor="middle">P0 ▾</text>
+  <rect x="1102" y="642" width="34" height="22" rx="4" fill="#1e293b" stroke="#334155"/>
+  <text x="1119" y="657" font-family="-apple-system,'Segoe UI',sans-serif" font-size="10.5" fill="#cbd5e1" text-anchor="middle">▶</text>
+  <rect x="1142" y="642" width="72" height="22" rx="4" fill="#0d3d38" stroke="#2dd4bf"/>
+  <text x="1178" y="657" font-family="-apple-system,'Segoe UI',sans-serif" font-size="10.5" fill="#2dd4bf" font-weight="700" text-anchor="middle">✓ Done</text>
+</svg>
